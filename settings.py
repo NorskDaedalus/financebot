@@ -1,8 +1,6 @@
 import os
 import json
 
-print("signal_contacts:", os.getenv("SIGNAL_NUMBDER"))
-
 server_ip = os.getenv("SERVER_IP","localhost")
 
 SIGNAL = {
