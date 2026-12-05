@@ -119,8 +119,7 @@ def purchase(item, fund, amount, location, date=None, user=None):
 def transfer(source_fund, target_fund, amount, user=None, date=None, reason=None, place = 'Internal transfer'):
     date = _default_now(date)
     amount = _as_money(amount)
-    if reason:
-        reason = " for "+reason
+    reason = f" for {reason}" if reason else ""
 
     withdraw = sqlalchemy.text("""insert into transactions (place, name, fund, value, entered, person) values (:place, concat('transferred to ', :target, :reason), :source, (-1*:amount)::numeric, :date, :user);""")
     insert = sqlalchemy.text("""insert into transactions (place, name, fund, value, entered, person) values (:place, concat('transferred from ', :source, :reason), :target, (:amount)::numeric, :date, :user);""")
