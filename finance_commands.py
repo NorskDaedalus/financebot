@@ -98,7 +98,7 @@ Format: transfer [Amount]; [Source]; [Target]"""
  
  
 def gas(commands, user, timestamp):
-    """Record a purchase of gas from [Place] of X [Gallons], costing [Price] at Zephyr's [Mileage].
+    """Record a purchase of gas from [Place] of X [Gallons], costing [Price] at [Mileage].
 Format: gas [Place]; [Price]; [Gallons]; [Mileage]"""
     place, price, gallons, mileage = commands[0], commands[1], commands[2], commands[3]
  
