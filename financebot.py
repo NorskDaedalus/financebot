@@ -224,7 +224,7 @@ def list_funds(category=None):
         return [row[0] for row in conn.execute(t)]
 
 
-def record_gas(location, price, gallons, mileage, date=None):
+def record_gas(location, price: Decimal, gallons: Decimal, mileage: int, date=datetime.datetime.now()):
     date = _default_now(date)
     t = sqlalchemy.text("""insert into gas (miles, gallons, price, location, date) values (:mileage, :gallons, :price, :location, :date);""")
     try:
